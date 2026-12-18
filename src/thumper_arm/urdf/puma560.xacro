@@ -1,0 +1,208 @@
+<?xml version="1.0"?>
+<!--
+  Puma 560 manipulator.  Kinematics (DH offsets, joint axes) and meshes are the
+  ones from the course model basic_robot/models/puma_560.urdf.xacro.  The link
+  names describe the anatomy of the arm instead of numbering it:
+
+    arm_base_link      link 1  pedestal, fixed to the rover plate by arm_mount
+    arm_shoulder_link  link 2
+    arm_upper_link     link 3
+    arm_forearm_link   link 4
+    arm_wrist_link     link 5
+    arm_hand_link      link 6
+    arm_flange_link    link 7
+
+  Masses are a lightweight arm for a small rover.  The centre of mass and the
+  inertia tensors come from the meshes (tools/mesh_inertia.py), the collision
+  shapes are simple primitives that stay inside the visual meshes.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="arm_meshes" value="package://basic_robot/meshes"/>
+  <xacro:property name="mesh_scale" value="0.0254 0.0254 0.0254"/>
+
+  <!-- Course DH parameters -->
+  <xacro:property name="d1" value="0.6718"/>
+  <xacro:property name="d2" value="0.1501"/>
+  <xacro:property name="d4" value="0.4331"/>
+  <xacro:property name="d6" value="0.0558"/>
+  <xacro:property name="a2" value="0.4318"/>
+  <xacro:property name="a3" value="0.0406"/>
+
+  <!-- Travelling pose the arm holds on start (radians, joint order waist..wrist3) -->
+  <xacro:property name="home_waist" value="0.0"/>
+  <xacro:property name="home_shoulder" value="0.0"/>
+  <xacro:property name="home_elbow" value="0.0"/>
+  <xacro:property name="home_wrist1" value="0.0"/>
+  <xacro:property name="home_wrist2" value="0.0"/>
+  <xacro:property name="home_wrist3" value="0.0"/>
+
+  <xacro:macro name="arm_joint"
+               params="name parent child xyz rpy axis lower upper effort velocity damping:=1.0">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <axis xyz="${axis}"/>
+      <limit lower="${lower}" upper="${upper}" effort="${effort}" velocity="${velocity}"/>
+      <dynamics damping="${damping}" friction="0.05"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="puma560" params="parent xyz:='0 0 0' rpy:='0 0 0'">
+
+    <!-- Pedestal -->
+    <link name="arm_base_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 ${pi / 2}"/>
+        <geometry><mesh filename="${arm_meshes}/puma_link1.stl" scale="${mesh_scale}"/></geometry>
+        <material name="graphite"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.295" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.07" length="0.59"/></geometry>
+      </collision>
+      <xacro:tensor_inertial mass="2.6" xyz="0.00016 0.02005 0.18419"
+          ixx="0.103999" ixy="-0.0000531" ixz="0.0000445"
+          iyy="0.096213" iyz="0.003063" izz="0.034154"/>
+    </link>
+    <joint name="arm_mount" type="fixed">
+      <parent link="${parent}"/>
+      <child link="arm_base_link"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+    <gazebo reference="arm_mount">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+
+    <!-- Waist (rotation about the vertical axis) -->
+    <xacro:arm_joint name="arm_waist_joint" parent="arm_base_link" child="arm_shoulder_link"
+        xyz="0 0 ${d1}" rpy="${pi / 2} 0 0" axis="0 1 0"
+        lower="-3.05" upper="3.05" effort="80" velocity="1.5" damping="2.0"/>
+    <link name="arm_shoulder_link">
+      <visual>
+        <origin xyz="0 0 -0.1" rpy="0 0 0"/>
+        <geometry><mesh filename="${arm_meshes}/puma_link2.stl" scale="${mesh_scale}"/></geometry>
+        <material name="signal_orange"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.035" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.07" length="0.25"/></geometry>
+      </collision>
+      <xacro:tensor_inertial mass="1.9" xyz="0 -0.00252 0.04105"
+          ixx="0.0153562" ixy="0" ixz="0"
+          iyy="0.0152854" iyz="-0.000185448" izz="0.00578525"/>
+    </link>
+
+    <!-- Shoulder -->
+    <xacro:arm_joint name="arm_shoulder_joint" parent="arm_shoulder_link" child="arm_upper_link"
+        xyz="0 0 ${d2}" rpy="0 0 0" axis="0 0 1"
+        lower="-0.3" upper="1.4" effort="150" velocity="1.2" damping="2.0"/>
+    <link name="arm_upper_link">
+      <visual>
+        <origin xyz="0 0 0.0435" rpy="0 0 0"/>
+        <geometry><mesh filename="${arm_meshes}/puma_link3.stl" scale="${mesh_scale}"/></geometry>
+        <material name="silver"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.09" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.15" length="0.1"/></geometry>
+      </collision>
+      <collision>
+        <origin xyz="0.215 0 0.09" rpy="0 0 0"/>
+        <geometry><box size="0.43 0.12 0.09"/></geometry>
+      </collision>
+      <collision>
+        <origin xyz="${a2} 0 0.09" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.07" length="0.1"/></geometry>
+      </collision>
+      <xacro:tensor_inertial mass="1.6" xyz="0.08546 -0.00074 0.08808"
+          ixx="0.0109751" ixy="0.000123034" ixz="-0.000804639"
+          iyy="0.0557974" iyz="-0.0000391287" izz="0.0630206"/>
+    </link>
+
+    <!-- Elbow -->
+    <xacro:arm_joint name="arm_elbow_joint" parent="arm_upper_link" child="arm_forearm_link"
+        xyz="${a2} 0 ${a3}" rpy="0 0 ${-pi / 2}" axis="0 0 1"
+        lower="-0.4" upper="1.4" effort="80" velocity="1.5" damping="1.5"/>
+    <link name="arm_forearm_link">
+      <visual>
+        <origin xyz="0 0 ${-a3}" rpy="0 0 0"/>
+        <geometry><mesh filename="${arm_meshes}/puma_link4.stl" scale="${mesh_scale}"/></geometry>
+        <material name="signal_orange"/>
+      </visual>
+      <collision>
+        <origin xyz="0.108 0 ${-a3}" rpy="0 0 0"/>
+        <geometry><box size="0.5 0.14 0.09"/></geometry>
+      </collision>
+      <xacro:tensor_inertial mass="1.3" xyz="0.09102 0 ${-a3}"
+          ixx="0.00255746" ixy="0" ixz="0"
+          iyy="0.0270719" iyz="0" izz="0.0278198"/>
+    </link>
+
+    <!-- Wrist -->
+    <xacro:arm_joint name="arm_wrist1_joint" parent="arm_forearm_link" child="arm_wrist_link"
+        xyz="${d4 - 0.071} 0 ${-a3}" rpy="${pi / 2} 0 ${pi / 2}" axis="0 0 1"
+        lower="-1.6" upper="1.6" effort="25" velocity="2.5" damping="0.6"/>
+    <link name="arm_wrist_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 ${pi / 2}"/>
+        <geometry><mesh filename="${arm_meshes}/puma_link5.stl" scale="${mesh_scale}"/></geometry>
+        <material name="graphite"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.056" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.045" length="0.11"/></geometry>
+      </collision>
+      <xacro:tensor_inertial mass="0.4" xyz="0 0 0.04593"
+          ixx="0.000726792" ixy="0" ixz="0"
+          iyy="0.000611019" iyz="0" izz="0.000537993"/>
+    </link>
+
+    <xacro:arm_joint name="arm_wrist2_joint" parent="arm_wrist_link" child="arm_hand_link"
+        xyz="0 0 0.071" rpy="${pi / 2} 0 0" axis="0 0 1"
+        lower="-1.2" upper="1.2" effort="15" velocity="2.5" damping="0.4"/>
+    <link name="arm_hand_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi} 0 ${pi / 2}"/>
+        <geometry><mesh filename="${arm_meshes}/puma_link6.stl" scale="${mesh_scale}"/></geometry>
+        <material name="signal_orange"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.042" length="0.03"/></geometry>
+      </collision>
+      <xacro:tensor_inertial mass="0.2" xyz="0 0.0011 0"
+          ixx="0.000103855" ixy="0" ixz="0"
+          iyy="0.000094966" iyz="0" izz="0.000169761"/>
+    </link>
+
+    <xacro:arm_joint name="arm_wrist3_joint" parent="arm_hand_link" child="arm_flange_link"
+        xyz="0 ${d6} 0" rpy="${-pi / 2} 0 0" axis="0 0 1"
+        lower="-3.0" upper="3.0" effort="10" velocity="3.0" damping="0.3"/>
+    <link name="arm_flange_link">
+      <visual>
+        <origin xyz="0 0 -0.01" rpy="0 0 0"/>
+        <geometry><mesh filename="${arm_meshes}/puma_link7.stl" scale="${mesh_scale}"/></geometry>
+        <material name="graphite"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 -0.004" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.026" length="0.012"/></geometry>
+      </collision>
+      <xacro:tensor_inertial mass="0.1" xyz="0 0 -0.00492"
+          ixx="0.0000169075" ixy="0" ixz="0"
+          iyy="0.0000169075" iyz="0" izz="0.0000320946"/>
+    </link>
+
+    <!-- Tool centre point: where a gripper would be bolted on -->
+    <link name="arm_tool_link"/>
+    <joint name="arm_tool_joint" type="fixed">
+      <parent link="arm_flange_link"/>
+      <child link="arm_tool_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>

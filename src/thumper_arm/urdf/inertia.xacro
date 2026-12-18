@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!--
+  Inertial blocks for solid primitives.  Every macro takes the mass in kg and
+  the dimensions in metres and writes <inertial> with the tensor about the
+  centre of mass.  `xyz` / `rpy` place that centre in the link frame.
+  The cylinder axis is the local z axis, rotate it with `rpy` when needed.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="box_inertial" params="mass x y z xyz:='0 0 0' rpy:='0 0 0'">
+    <inertial>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass * (y * y + z * z) / 12.0}" ixy="0" ixz="0"
+               iyy="${mass * (x * x + z * z) / 12.0}" iyz="0"
+               izz="${mass * (x * x + y * y) / 12.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="cylinder_inertial" params="mass radius length xyz:='0 0 0' rpy:='0 0 0'">
+    <inertial>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass * (3.0 * radius * radius + length * length) / 12.0}" ixy="0" ixz="0"
+               iyy="${mass * (3.0 * radius * radius + length * length) / 12.0}" iyz="0"
+               izz="${mass * radius * radius / 2.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="tube_inertial"
+               params="mass r_out r_in length xyz:='0 0 0' rpy:='0 0 0'">
+    <inertial>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass * (3.0 * (r_out * r_out + r_in * r_in) + length * length) / 12.0}"
+               ixy="0" ixz="0"
+               iyy="${mass * (3.0 * (r_out * r_out + r_in * r_in) + length * length) / 12.0}"
+               iyz="0"
+               izz="${mass * (r_out * r_out + r_in * r_in) / 2.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Full tensor for bodies whose values come from tools/mesh_inertia.py -->
+  <xacro:macro name="tensor_inertial"
+               params="mass xyz ixx ixy ixz iyy iyz izz">
+    <inertial>
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${ixx}" ixy="${ixy}" ixz="${ixz}"
+               iyy="${iyy}" iyz="${iyz}" izz="${izz}"/>
+    </inertial>
+  </xacro:macro>
+
+</robot>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+  Fixed camera that watches the first metres of the lane from the left.
+  Its pose is given by the spawn arguments in the launch file (x=2 y=3.6 z=1.45, looking
+  towards -y, pitched down 0.36 rad).  Spawned by `ros2 launch thumper_arm thumper_arm.launch.py spectator:=true`;
+  images are published on the Gazebo topic /spectator/image.
+-->
+<sdf version="1.9">
+  <model name="spectator">
+    <static>true</static>
+    <link name="camera_link">
+      <sensor name="spectator_camera" type="camera">
+        <always_on>1</always_on>
+        <update_rate>15</update_rate>
+        <topic>spectator/image</topic>
+        <camera>
+          <horizontal_fov>1.45</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>60</far>
+          </clip>
+        </camera>
+      </sensor>
+    </link>
+  </model>
+</sdf>

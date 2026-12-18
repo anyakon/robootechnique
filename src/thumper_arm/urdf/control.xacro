@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control for the manipulator.  Only the six arm joints have a command
+  interface.  The wheel and suspension joints are exported as read-only state
+  interfaces so that joint_state_broadcaster publishes the complete /joint_states
+  and robot_state_publisher can close the TF tree down to every wheel; they are
+  still driven exclusively by ArduPilotPlugin.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="controllers_file" default="$(find thumper_arm)/config/arm_controllers.yaml"/>
+  <xacro:arg name="observe_passive" default="true"/>
+
+  <xacro:macro name="commanded_joint" params="name home">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">${home}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="observed_joint" params="name">
+    <joint name="${name}">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="arm_control">
+    <ros2_control name="ThumperSystem" type="system">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </hardware>
+
+      <xacro:commanded_joint name="arm_waist_joint" home="${home_waist}"/>
+      <xacro:commanded_joint name="arm_shoulder_joint" home="${home_shoulder}"/>
+      <xacro:commanded_joint name="arm_elbow_joint" home="${home_elbow}"/>
+      <xacro:commanded_joint name="arm_wrist1_joint" home="${home_wrist1}"/>
+      <xacro:commanded_joint name="arm_wrist2_joint" home="${home_wrist2}"/>
+      <xacro:commanded_joint name="arm_wrist3_joint" home="${home_wrist3}"/>
+
+      <xacro:if value="$(arg observe_passive)">
+      <xacro:observed_joint name="fl_suspension_joint"/>
+      <xacro:observed_joint name="fr_suspension_joint"/>
+      <xacro:observed_joint name="ml_suspension_joint"/>
+      <xacro:observed_joint name="mr_suspension_joint"/>
+      <xacro:observed_joint name="rl_suspension_joint"/>
+      <xacro:observed_joint name="rr_suspension_joint"/>
+      <xacro:observed_joint name="fl_wheel_joint"/>
+      <xacro:observed_joint name="fr_wheel_joint"/>
+      <xacro:observed_joint name="ml_wheel_joint"/>
+      <xacro:observed_joint name="mr_wheel_joint"/>
+      <xacro:observed_joint name="rl_wheel_joint"/>
+      <xacro:observed_joint name="rr_wheel_joint"/>
+      </xacro:if>
+    </ros2_control>
+
+    <gazebo>
+      <plugin filename="gz_ros2_control-system"
+              name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(arg controllers_file)</parameters>
+        <robot_param>robot_description</robot_param>
+        <robot_param_node>robot_state_publisher</robot_param_node>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+
+</robot>

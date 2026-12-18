@@ -1,0 +1,198 @@
+<?xml version="1.0"?>
+<!--
+  Wild Thumper 6WD rover: frame rails, three axle blocks, six swing-arm drive
+  units and the top mounting plate.  Geometry, meshes and joint axes follow
+  basic_robot/models/wildthumper/model.sdf; the wheel joints keep the names that
+  the ArduPilotPlugin controls refer to (see ardupilot.xacro).
+
+  Frames
+    base_footprint  ground level below the axle line, root of the TF tree and of
+                    the Gazebo model; carries no mass so that the KDL parser
+                    of robot_state_publisher accepts the tree
+    base_link       electronics bay, origin of the original SDF model
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="meshes" value="package://basic_robot/models/wildthumper/meshes"/>
+
+  <xacro:property name="wheel_radius" value="0.062"/>
+  <xacro:property name="wheel_width" value="0.062"/>
+  <xacro:property name="wheel_mass" value="0.19"/>
+  <xacro:property name="motor_mass" value="0.1"/>
+  <xacro:property name="rail_mass" value="0.2"/>
+  <xacro:property name="ground_to_base" value="0.102"/>
+
+  <!-- Swing-arm suspension.  k is sized for the loaded rover (about 33 kg on six
+       arms with a 0.09 m lever: static sag near 0.12 rad of the 0.5 rad stroke),
+       c gives a damping ratio of about 1.3 so that the body does not ring. -->
+  <xacro:arg name="suspension_stiffness" default="120.0"/>
+  <xacro:arg name="suspension_damping" default="4.0"/>
+  <xacro:property name="susp_stiffness" value="$(arg suspension_stiffness)"/>
+  <xacro:property name="susp_damping" value="$(arg suspension_damping)"/>
+
+  <!-- Rubber on asphalt, rolling direction first.  A lower lateral value lets
+       the skid-steer rover turn on the spot. -->
+  <xacro:property name="wheel_mu_roll" value="1.5"/>
+  <xacro:property name="wheel_mu_side" value="0.35"/>
+
+  <!-- Ballast: a lead-acid pack hung low between the wheels. -->
+  <xacro:property name="battery_mass" value="22.0"/>
+  <xacro:property name="battery_x" value="-0.04"/>
+
+  <xacro:macro name="rail"
+               params="name mesh x z size_x size_y size_z mass:=${rail_mass} keep:=false">
+    <link name="${name}_link">
+      <visual>
+        <geometry><mesh filename="${meshes}/bases/${mesh}.dae"/></geometry>
+        <material name="anthracite"/>
+      </visual>
+      <collision>
+        <geometry><box size="${size_x} ${size_y} ${size_z}"/></geometry>
+      </collision>
+      <xacro:box_inertial mass="${mass}" x="${size_x}" y="${size_y}" z="${size_z}"/>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${name}_link"/>
+      <origin xyz="${x} 0 ${z}" rpy="0 0 0"/>
+    </joint>
+    <xacro:if value="${keep}">
+      <gazebo reference="${name}_joint">
+        <preserveFixedJoint>true</preserveFixedJoint>
+      </gazebo>
+    </xacro:if>
+  </xacro:macro>
+
+  <!-- One swing-arm drive unit: motor housing on a spring-loaded joint and the
+       wheel on its own continuous joint.  side is +1 for the left, -1 for the
+       right. -->
+  <xacro:macro name="drive_unit" params="id parent side drop">
+    <xacro:property name="face" value="${'left' if side > 0 else 'right'}"/>
+
+    <link name="${id}_motor_link">
+      <visual>
+        <geometry><mesh filename="${meshes}/bases/${face}_motor_asm.dae"/></geometry>
+        <material name="silver"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 ${pi / 2} 0"/>
+        <geometry><cylinder radius="0.016" length="0.064"/></geometry>
+      </collision>
+      <collision>
+        <origin xyz="0 ${side * 0.025} 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="0.016" length="0.05"/></geometry>
+      </collision>
+      <xacro:cylinder_inertial mass="${motor_mass}" radius="0.016" length="0.05"
+                               xyz="0 ${side * 0.025} 0" rpy="${pi / 2} 0 0"/>
+    </link>
+
+    <joint name="${id}_suspension_joint" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${id}_motor_link"/>
+      <origin xyz="0 ${side * 0.03} ${drop}" rpy="0 0 0"/>
+      <axis xyz="1 0 0"/>
+      <limit lower="-0.5" upper="0.5" effort="50" velocity="10"/>
+      <dynamics damping="${susp_damping}" friction="0"/>
+    </joint>
+    <gazebo reference="${id}_suspension_joint">
+      <springReference>0</springReference>
+      <springStiffness>${susp_stiffness}</springStiffness>
+      <implicitSpringDamper>true</implicitSpringDamper>
+    </gazebo>
+
+    <link name="${id}_wheel_link">
+      <visual>
+        <geometry><mesh filename="${meshes}/wheels/${face}_wheel_tyre.dae"/></geometry>
+        <material name="tyre_black"/>
+      </visual>
+      <visual>
+        <geometry><mesh filename="${meshes}/wheels/${face}_wheel_rim.dae"/></geometry>
+        <material name="rim_orange"/>
+      </visual>
+      <visual>
+        <geometry><mesh filename="${meshes}/wheels/${face}_wheel_adapter.dae"/></geometry>
+        <material name="silver"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </collision>
+      <xacro:tube_inertial mass="${wheel_mass}" r_out="${wheel_radius}" r_in="0.03"
+                           length="0.06" rpy="${pi / 2} 0 0"/>
+    </link>
+    <gazebo reference="${id}_wheel_link">
+      <mu1>${wheel_mu_roll}</mu1>
+      <mu2>${wheel_mu_side}</mu2>
+      <fdir1>1 0 0</fdir1>
+    </gazebo>
+
+    <joint name="${id}_wheel_joint" type="continuous">
+      <parent link="${id}_motor_link"/>
+      <child link="${id}_wheel_link"/>
+      <origin xyz="0 ${side * 0.09} 0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.02" friction="0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="rover">
+    <link name="base_footprint"/>
+
+    <link name="base_link">
+      <xacro:box_inertial mass="0.25" x="0.1" y="0.07" z="0.03"/>
+    </link>
+    <joint name="footprint_joint" type="fixed">
+      <parent link="base_footprint"/>
+      <child link="base_link"/>
+      <origin xyz="0 0 ${ground_to_base}" rpy="0 0 0"/>
+    </joint>
+
+    <!-- The IMU is mounted upside down, exactly as in the original model. -->
+    <link name="imu_link">
+      <xacro:box_inertial mass="0.15" x="0.04" y="0.04" z="0.02"/>
+    </link>
+    <joint name="imu_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="imu_link"/>
+      <origin xyz="0 0 0" rpy="${pi} 0 0"/>
+    </joint>
+
+    <!-- Ballast between the rails, below the axle line.  It has no collision
+         shape on purpose: it hangs inside the frame and never meets the ground. -->
+    <link name="battery_link">
+      <visual>
+        <geometry><box size="0.2 0.075 0.028"/></geometry>
+        <material name="battery_yellow"/>
+      </visual>
+      <xacro:box_inertial mass="${battery_mass}" x="0.2" y="0.075" z="0.028"/>
+    </link>
+    <joint name="battery_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="battery_link"/>
+      <origin xyz="${battery_x} 0.03 -0.07" rpy="0 0 0"/>
+    </joint>
+
+    <xacro:rail name="front_inner_rail" mesh="small_chassis_with_frame_connector"
+                x="0.075" z="-0.02" size_x="0.07" size_y="0.12" size_z="0.04"/>
+    <xacro:rail name="front_axle" mesh="wheel_chassis_short"
+                x="0.15" z="-0.02" size_x="0.07" size_y="0.12" size_z="0.04"/>
+    <xacro:rail name="mid_axle" mesh="wheel_chassis_long"
+                x="0" z="-0.025" size_x="0.07" size_y="0.12" size_z="0.05"/>
+    <xacro:rail name="rear_inner_rail" mesh="small_chassis_with_frame_connector"
+                x="-0.075" z="-0.02" size_x="0.07" size_y="0.12" size_z="0.04"/>
+    <xacro:rail name="rear_axle" mesh="wheel_chassis_short"
+                x="-0.15" z="-0.02" size_x="0.07" size_y="0.12" size_z="0.04"/>
+
+    <!-- Top mounting plate: the manipulator is bolted here (see thumper_arm). -->
+    <xacro:rail name="top_plate" mesh="top_chassis_with_standoffs"
+                x="0" z="0.0145" size_x="0.38" size_y="0.12" size_z="0.025" keep="true"/>
+
+    <xacro:drive_unit id="fl" parent="front_axle_link" side="1" drop="-0.01"/>
+    <xacro:drive_unit id="fr" parent="front_axle_link" side="-1" drop="-0.01"/>
+    <xacro:drive_unit id="ml" parent="mid_axle_link" side="1" drop="-0.015"/>
+    <xacro:drive_unit id="mr" parent="mid_axle_link" side="-1" drop="-0.015"/>
+    <xacro:drive_unit id="rl" parent="rear_axle_link" side="1" drop="-0.01"/>
+    <xacro:drive_unit id="rr" parent="rear_axle_link" side="-1" drop="-0.01"/>
+  </xacro:macro>
+
+</robot>

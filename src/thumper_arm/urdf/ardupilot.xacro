@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<!--
+  ArduPilotPlugin for the six wheels.  The control block is the one of the
+  original wildthumper model (channel 0 = left side, channel 2 = right side,
+  matching SERVO1/SERVO3 of wildthumper.parm); only the joint names differ.
+  The arm joints are not listed here, so the plugin never touches them.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="fdm_addr" default="127.0.0.1"/>
+  <xacro:arg name="fdm_port_in" default="9002"/>
+  <xacro:arg name="lock_step" default="1"/>
+
+  <xacro:macro name="wheel_servo" params="joint channel">
+    <control channel="${channel}">
+      <jointName>${joint}</jointName>
+      <useForce>1</useForce>
+      <multiplier>46.3</multiplier>
+      <offset>-0.5</offset>
+      <servo_min>1000</servo_min>
+      <servo_max>2000</servo_max>
+      <type>VELOCITY</type>
+      <p_gain>0.2</p_gain>
+      <i_gain>0.06</i_gain>
+      <d_gain>0.0001</d_gain>
+      <i_max>1</i_max>
+      <i_min>-1</i_min>
+      <cmd_max>-1.0</cmd_max>
+      <cmd_min>0.0</cmd_min>
+    </control>
+  </xacro:macro>
+
+  <xacro:macro name="ardupilot_plugin">
+    <gazebo reference="imu_link">
+      <sensor name="imu_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>1000.0</update_rate>
+      </sensor>
+    </gazebo>
+
+    <gazebo>
+      <plugin name="ArduPilotPlugin" filename="ArduPilotPlugin">
+        <fdm_addr>$(arg fdm_addr)</fdm_addr>
+        <fdm_port_in>$(arg fdm_port_in)</fdm_port_in>
+        <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
+        <lock_step>$(arg lock_step)</lock_step>
+
+        <modelXYZToAirplaneXForwardZDown degrees="true">0 0 0 180 0 0</modelXYZToAirplaneXForwardZDown>
+        <gazeboXYZToNED degrees="true">0 0 0 180 0 90</gazeboXYZToNED>
+
+        <imuName>imu_sensor</imuName>
+
+        <!-- SERVO1_FUNCTION 73 (Throttle Left) -->
+        <xacro:wheel_servo joint="fl_wheel_joint" channel="0"/>
+        <xacro:wheel_servo joint="ml_wheel_joint" channel="0"/>
+        <xacro:wheel_servo joint="rl_wheel_joint" channel="0"/>
+        <!-- SERVO3_FUNCTION 74 (Throttle Right) -->
+        <xacro:wheel_servo joint="fr_wheel_joint" channel="2"/>
+        <xacro:wheel_servo joint="mr_wheel_joint" channel="2"/>
+        <xacro:wheel_servo joint="rr_wheel_joint" channel="2"/>
+      </plugin>
+    </gazebo>
+
+    <!-- Raw Gazebo joint states of the whole model (diagnostics, gz topic only) -->
+    <gazebo>
+      <plugin filename="gz-sim-joint-state-publisher-system"
+              name="gz::sim::systems::JointStatePublisher">
+        <topic>gz_joint_states</topic>
+      </plugin>
+    </gazebo>
+
+    <!-- Ground-truth odometry of the whole rover; the launch file bridges it to /tf. -->
+    <gazebo>
+      <plugin filename="gz-sim-odometry-publisher-system"
+              name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>odom</odom_frame>
+        <robot_base_frame>base_footprint</robot_base_frame>
+        <dimensions>3</dimensions>
+        <odom_publish_frequency>50</odom_publish_frequency>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+
+</robot>

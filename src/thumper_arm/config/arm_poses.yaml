@@ -1,0 +1,28 @@
+# Named poses of the Puma 560 arm and ready-made sequences for `arm_demo`.
+# Joint order: waist, shoulder, elbow, wrist1, wrist2, wrist3 (radians).
+# Every pose stays inside the joint limits; `ros2 run thumper_arm verify_model
+# --poses-file <this file>` also proves that the moves between them are free of
+# contacts with the rover and the ground.
+joints:
+  - arm_waist_joint
+  - arm_shoulder_joint
+  - arm_elbow_joint
+  - arm_wrist1_joint
+  - arm_wrist2_joint
+  - arm_wrist3_joint
+
+poses:
+  home:        [ 0.00,  0.00,  0.00,  0.00,  0.00,  0.00]
+  reach:       [ 0.00,  0.55,  0.70,  0.00,  0.30,  0.00]
+  raise:       [ 0.00,  1.25,  0.35,  0.00, -0.40,  0.00]
+  look_left:   [ 1.35,  0.70,  0.60,  0.40,  0.30,  0.00]
+  look_right:  [-1.35,  0.70,  0.60, -0.40,  0.30,  0.00]
+  behind:      [ 2.90,  0.35,  0.50,  0.00,  0.20,  0.00]
+  wave_a:      [ 0.00,  1.05,  0.60,  1.10,  0.60,  1.80]
+  wave_b:      [ 0.00,  1.05,  0.60, -1.10, -0.60, -1.80]
+
+sequences:
+  demo:       [reach, raise, look_left, look_right, behind, home]
+  wave:       [raise, wave_a, wave_b, wave_a, wave_b, home]
+  scan:       [look_left, reach, look_right, home]
+  stow:       [home]

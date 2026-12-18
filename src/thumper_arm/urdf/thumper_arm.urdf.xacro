@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+  Wild Thumper rover + Puma 560 arm, one description for Gazebo, RViz2 and
+  ros2_control.
+
+    ros2 run xacro xacro $(ros2 pkg prefix thumper_arm)/share/thumper_arm/urdf/thumper_arm.urdf.xacro
+
+  The arm is attached to the rover with the fixed joint `arm_mount` on
+  top_plate_link.  mount_z is the height of the pedestal flange above the centre
+  of the plate: the plate collision box is 0.025 m thick, so its top face is at
+  0.0125 and the flange sits 1 mm above it, visually on the standoff tips.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="thumper_arm">
+
+  <xacro:include filename="$(find thumper_arm)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find thumper_arm)/urdf/inertia.xacro"/>
+  <xacro:include filename="$(find thumper_arm)/urdf/rover.xacro"/>
+  <xacro:include filename="$(find thumper_arm)/urdf/puma560.xacro"/>
+  <xacro:include filename="$(find thumper_arm)/urdf/ardupilot.xacro"/>
+  <xacro:include filename="$(find thumper_arm)/urdf/control.xacro"/>
+
+  <xacro:property name="mount_z" value="0.0135"/>
+
+  <xacro:rover/>
+  <xacro:puma560 parent="top_plate_link" xyz="0 0 ${mount_z}" rpy="0 0 0"/>
+  <xacro:ardupilot_plugin/>
+  <xacro:arm_control/>
+
+</robot>

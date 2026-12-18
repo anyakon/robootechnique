@@ -1,0 +1,891 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <material name="aliceblue">
+        <color rgba="0.941 0.973 1.000 1.000"/>
+    </material>
+    <material name="aliceblue_transparent">
+        <color rgba="0.941 0.973 1.000 0.500"/>
+    </material>
+    <material name="antiquewhite">
+        <color rgba="0.980 0.922 0.843 1.000"/>
+    </material>
+    <material name="antiquewhite_transparent">
+        <color rgba="0.980 0.922 0.843 0.500"/>
+    </material>
+    <material name="aqua">
+        <color rgba="0.000 1.000 1.000 1.000"/>
+    </material>
+    <material name="aqua_transparent">
+        <color rgba="0.000 1.000 1.000 0.500"/>
+    </material>
+    <material name="aquamarine">
+        <color rgba="0.498 1.000 0.831 1.000"/>
+    </material>
+    <material name="aquamarine_transparent">
+        <color rgba="0.498 1.000 0.831 0.500"/>
+    </material>
+    <material name="azure">
+        <color rgba="0.941 1.000 1.000 1.000"/>
+    </material>
+    <material name="azure_transparent">
+        <color rgba="0.941 1.000 1.000 0.500"/>
+    </material>
+    <material name="beige">
+        <color rgba="0.961 0.961 0.863 1.000"/>
+    </material>
+    <material name="beige_transparent">
+        <color rgba="0.961 0.961 0.863 0.500"/>
+    </material>
+    <material name="bisque">
+        <color rgba="1.000 0.894 0.769 1.000"/>
+    </material>
+    <material name="bisque_transparent">
+        <color rgba="1.000 0.894 0.769 0.500"/>
+    </material>
+    <material name="black">
+        <color rgba="0.000 0.000 0.000 1.000"/>
+    </material>
+    <material name="black_transparent">
+        <color rgba="0.000 0.000 0.000 0.500"/>
+    </material>
+    <material name="blanchedalmond">
+        <color rgba="1.000 0.922 0.804 1.000"/>
+    </material>
+    <material name="blanchedalmond_transparent">
+        <color rgba="1.000 0.922 0.804 0.500"/>
+    </material>
+    <material name="blue">
+        <color rgba="0.000 0.000 1.000 1.000"/>
+    </material>
+    <material name="blue_transparent">
+        <color rgba="0.000 0.000 1.000 0.500"/>
+    </material>
+    <material name="blueviolet">
+        <color rgba="0.541 0.169 0.886 1.000"/>
+    </material>
+    <material name="blueviolet_transparent">
+        <color rgba="0.541 0.169 0.886 0.500"/>
+    </material>
+    <material name="brown">
+        <color rgba="0.647 0.165 0.165 1.000"/>
+    </material>
+    <material name="brown_transparent">
+        <color rgba="0.647 0.165 0.165 0.500"/>
+    </material>
+    <material name="burlywood">
+        <color rgba="0.871 0.722 0.529 1.000"/>
+    </material>
+    <material name="burlywood_transparent">
+        <color rgba="0.871 0.722 0.529 0.500"/>
+    </material>
+    <material name="cadetblue">
+        <color rgba="0.373 0.620 0.627 1.000"/>
+    </material>
+    <material name="cadetblue_transparent">
+        <color rgba="0.373 0.620 0.627 0.500"/>
+    </material>
+    <material name="chartreuse">
+        <color rgba="0.498 1.000 0.000 1.000"/>
+    </material>
+    <material name="chartreuse_transparent">
+        <color rgba="0.498 1.000 0.000 0.500"/>
+    </material>
+    <material name="chocolate">
+        <color rgba="0.824 0.412 0.118 1.000"/>
+    </material>
+    <material name="chocolate_transparent">
+        <color rgba="0.824 0.412 0.118 0.500"/>
+    </material>
+    <material name="coral">
+        <color rgba="1.000 0.498 0.314 1.000"/>
+    </material>
+    <material name="coral_transparent">
+        <color rgba="1.000 0.498 0.314 0.500"/>
+    </material>
+    <material name="cornflowerblue">
+        <color rgba="0.392 0.584 0.929 1.000"/>
+    </material>
+    <material name="cornflowerblue_transparent">
+        <color rgba="0.392 0.584 0.929 0.500"/>
+    </material>
+    <material name="cornsilk">
+        <color rgba="1.000 0.973 0.863 1.000"/>
+    </material>
+    <material name="cornsilk_transparent">
+        <color rgba="1.000 0.973 0.863 0.500"/>
+    </material>
+    <material name="crimson">
+        <color rgba="0.863 0.078 0.235 1.000"/>
+    </material>
+    <material name="crimson_transparent">
+        <color rgba="0.863 0.078 0.235 0.500"/>
+    </material>
+    <material name="cyan">
+        <color rgba="0.000 1.000 1.000 1.000"/>
+    </material>
+    <material name="cyan_transparent">
+        <color rgba="0.000 1.000 1.000 0.500"/>
+    </material>
+    <material name="darkblue">
+        <color rgba="0.000 0.000 0.545 1.000"/>
+    </material>
+    <material name="darkblue_transparent">
+        <color rgba="0.000 0.000 0.545 0.500"/>
+    </material>
+    <material name="darkcyan">
+        <color rgba="0.000 0.545 0.545 1.000"/>
+    </material>
+    <material name="darkcyan_transparent">
+        <color rgba="0.000 0.545 0.545 0.500"/>
+    </material>
+    <material name="darkgoldenrod">
+        <color rgba="0.722 0.525 0.043 1.000"/>
+    </material>
+    <material name="darkgoldenrod_transparent">
+        <color rgba="0.722 0.525 0.043 0.500"/>
+    </material>
+    <material name="darkgray">
+        <color rgba="0.663 0.663 0.663 1.000"/>
+    </material>
+    <material name="darkgray_transparent">
+        <color rgba="0.663 0.663 0.663 0.500"/>
+    </material>
+    <material name="darkgreen">
+        <color rgba="0.000 0.392 0.000 1.000"/>
+    </material>
+    <material name="darkgreen_transparent">
+        <color rgba="0.000 0.392 0.000 0.500"/>
+    </material>
+    <material name="darkgrey">
+        <color rgba="0.663 0.663 0.663 1.000"/>
+    </material>
+    <material name="darkgrey_transparent">
+        <color rgba="0.663 0.663 0.663 0.500"/>
+    </material>
+    <material name="darkkhaki">
+        <color rgba="0.741 0.718 0.420 1.000"/>
+    </material>
+    <material name="darkkhaki_transparent">
+        <color rgba="0.741 0.718 0.420 0.500"/>
+    </material>
+    <material name="darkmagenta">
+        <color rgba="0.545 0.000 0.545 1.000"/>
+    </material>
+    <material name="darkmagenta_transparent">
+        <color rgba="0.545 0.000 0.545 0.500"/>
+    </material>
+    <material name="darkolivegreen">
+        <color rgba="0.333 0.420 0.184 1.000"/>
+    </material>
+    <material name="darkolivegreen_transparent">
+        <color rgba="0.333 0.420 0.184 0.500"/>
+    </material>
+    <material name="darkorange">
+        <color rgba="1.000 0.549 0.000 1.000"/>
+    </material>
+    <material name="darkorange_transparent">
+        <color rgba="1.000 0.549 0.000 0.500"/>
+    </material>
+    <material name="darkorchid">
+        <color rgba="0.600 0.196 0.800 1.000"/>
+    </material>
+    <material name="darkorchid_transparent">
+        <color rgba="0.600 0.196 0.800 0.500"/>
+    </material>
+    <material name="darkred">
+        <color rgba="0.545 0.000 0.000 1.000"/>
+    </material>
+    <material name="darkred_transparent">
+        <color rgba="0.545 0.000 0.000 0.500"/>
+    </material>
+    <material name="darksalmon">
+        <color rgba="0.914 0.588 0.478 1.000"/>
+    </material>
+    <material name="darksalmon_transparent">
+        <color rgba="0.914 0.588 0.478 0.500"/>
+    </material>
+    <material name="darkseagreen">
+        <color rgba="0.561 0.737 0.561 1.000"/>
+    </material>
+    <material name="darkseagreen_transparent">
+        <color rgba="0.561 0.737 0.561 0.500"/>
+    </material>
+    <material name="darkslateblue">
+        <color rgba="0.282 0.239 0.545 1.000"/>
+    </material>
+    <material name="darkslateblue_transparent">
+        <color rgba="0.282 0.239 0.545 0.500"/>
+    </material>
+    <material name="darkslategray">
+        <color rgba="0.184 0.310 0.310 1.000"/>
+    </material>
+    <material name="darkslategray_transparent">
+        <color rgba="0.184 0.310 0.310 0.500"/>
+    </material>
+    <material name="darkslategrey">
+        <color rgba="0.184 0.310 0.310 1.000"/>
+    </material>
+    <material name="darkslategrey_transparent">
+        <color rgba="0.184 0.310 0.310 0.500"/>
+    </material>
+    <material name="darkturquoise">
+        <color rgba="0.000 0.808 0.820 1.000"/>
+    </material>
+    <material name="darkturquoise_transparent">
+        <color rgba="0.000 0.808 0.820 0.500"/>
+    </material>
+    <material name="darkviolet">
+        <color rgba="0.580 0.000 0.827 1.000"/>
+    </material>
+    <material name="darkviolet_transparent">
+        <color rgba="0.580 0.000 0.827 0.500"/>
+    </material>
+    <material name="deeppink">
+        <color rgba="1.000 0.078 0.576 1.000"/>
+    </material>
+    <material name="deeppink_transparent">
+        <color rgba="1.000 0.078 0.576 0.500"/>
+    </material>
+    <material name="deepskyblue">
+        <color rgba="0.000 0.749 1.000 1.000"/>
+    </material>
+    <material name="deepskyblue_transparent">
+        <color rgba="0.000 0.749 1.000 0.500"/>
+    </material>
+    <material name="dimgray">
+        <color rgba="0.412 0.412 0.412 1.000"/>
+    </material>
+    <material name="dimgray_transparent">
+        <color rgba="0.412 0.412 0.412 0.500"/>
+    </material>
+    <material name="dimgrey">
+        <color rgba="0.412 0.412 0.412 1.000"/>
+    </material>
+    <material name="dimgrey_transparent">
+        <color rgba="0.412 0.412 0.412 0.500"/>
+    </material>
+    <material name="dodgerblue">
+        <color rgba="0.118 0.565 1.000 1.000"/>
+    </material>
+    <material name="dodgerblue_transparent">
+        <color rgba="0.118 0.565 1.000 0.500"/>
+    </material>
+    <material name="firebrick">
+        <color rgba="0.698 0.133 0.133 1.000"/>
+    </material>
+    <material name="firebrick_transparent">
+        <color rgba="0.698 0.133 0.133 0.500"/>
+    </material>
+    <material name="floralwhite">
+        <color rgba="1.000 0.980 0.941 1.000"/>
+    </material>
+    <material name="floralwhite_transparent">
+        <color rgba="1.000 0.980 0.941 0.500"/>
+    </material>
+    <material name="forestgreen">
+        <color rgba="0.133 0.545 0.133 1.000"/>
+    </material>
+    <material name="forestgreen_transparent">
+        <color rgba="0.133 0.545 0.133 0.500"/>
+    </material>
+    <material name="fuchsia">
+        <color rgba="1.000 0.000 1.000 1.000"/>
+    </material>
+    <material name="fuchsia_transparent">
+        <color rgba="1.000 0.000 1.000 0.500"/>
+    </material>
+    <material name="gainsboro">
+        <color rgba="0.863 0.863 0.863 1.000"/>
+    </material>
+    <material name="gainsboro_transparent">
+        <color rgba="0.863 0.863 0.863 0.500"/>
+    </material>
+    <material name="ghostwhite">
+        <color rgba="0.973 0.973 1.000 1.000"/>
+    </material>
+    <material name="ghostwhite_transparent">
+        <color rgba="0.973 0.973 1.000 0.500"/>
+    </material>
+    <material name="gold">
+        <color rgba="1.000 0.843 0.000 1.000"/>
+    </material>
+    <material name="gold_transparent">
+        <color rgba="1.000 0.843 0.000 0.500"/>
+    </material>
+    <material name="goldenrod">
+        <color rgba="0.855 0.647 0.125 1.000"/>
+    </material>
+    <material name="goldenrod_transparent">
+        <color rgba="0.855 0.647 0.125 0.500"/>
+    </material>
+    <material name="gray">
+        <color rgba="0.502 0.502 0.502 1.000"/>
+    </material>
+    <material name="gray_transparent">
+        <color rgba="0.502 0.502 0.502 0.500"/>
+    </material>
+    <material name="green">
+        <color rgba="0.000 0.502 0.000 1.000"/>
+    </material>
+    <material name="green_transparent">
+        <color rgba="0.000 0.502 0.000 0.500"/>
+    </material>
+    <material name="greenyellow">
+        <color rgba="0.678 1.000 0.184 1.000"/>
+    </material>
+    <material name="greenyellow_transparent">
+        <color rgba="0.678 1.000 0.184 0.500"/>
+    </material>
+    <material name="grey">
+        <color rgba="0.502 0.502 0.502 1.000"/>
+    </material>
+    <material name="grey_transparent">
+        <color rgba="0.502 0.502 0.502 0.500"/>
+    </material>
+    <material name="honeydew">
+        <color rgba="0.941 1.000 0.941 1.000"/>
+    </material>
+    <material name="honeydew_transparent">
+        <color rgba="0.941 1.000 0.941 0.500"/>
+    </material>
+    <material name="hotpink">
+        <color rgba="1.000 0.412 0.706 1.000"/>
+    </material>
+    <material name="hotpink_transparent">
+        <color rgba="1.000 0.412 0.706 0.500"/>
+    </material>
+    <material name="indianred">
+        <color rgba="0.804 0.361 0.361 1.000"/>
+    </material>
+    <material name="indianred_transparent">
+        <color rgba="0.804 0.361 0.361 0.500"/>
+    </material>
+    <material name="indigo">
+        <color rgba="0.294 0.000 0.510 1.000"/>
+    </material>
+    <material name="indigo_transparent">
+        <color rgba="0.294 0.000 0.510 0.500"/>
+    </material>
+    <material name="ivory">
+        <color rgba="1.000 1.000 0.941 1.000"/>
+    </material>
+    <material name="ivory_transparent">
+        <color rgba="1.000 1.000 0.941 0.500"/>
+    </material>
+    <material name="khaki">
+        <color rgba="0.941 0.902 0.549 1.000"/>
+    </material>
+    <material name="khaki_transparent">
+        <color rgba="0.941 0.902 0.549 0.500"/>
+    </material>
+    <material name="lavender">
+        <color rgba="0.902 0.902 0.980 1.000"/>
+    </material>
+    <material name="lavender_transparent">
+        <color rgba="0.902 0.902 0.980 0.500"/>
+    </material>
+    <material name="lavenderblush">
+        <color rgba="1.000 0.941 0.961 1.000"/>
+    </material>
+    <material name="lavenderblush_transparent">
+        <color rgba="1.000 0.941 0.961 0.500"/>
+    </material>
+    <material name="lawngreen">
+        <color rgba="0.486 0.988 0.000 1.000"/>
+    </material>
+    <material name="lawngreen_transparent">
+        <color rgba="0.486 0.988 0.000 0.500"/>
+    </material>
+    <material name="lemonchiffon">
+        <color rgba="1.000 0.980 0.804 1.000"/>
+    </material>
+    <material name="lemonchiffon_transparent">
+        <color rgba="1.000 0.980 0.804 0.500"/>
+    </material>
+    <material name="lightblue">
+        <color rgba="0.678 0.847 0.902 1.000"/>
+    </material>
+    <material name="lightblue_transparent">
+        <color rgba="0.678 0.847 0.902 0.500"/>
+    </material>
+    <material name="lightcoral">
+        <color rgba="0.941 0.502 0.502 1.000"/>
+    </material>
+    <material name="lightcoral_transparent">
+        <color rgba="0.941 0.502 0.502 0.500"/>
+    </material>
+    <material name="lightcyan">
+        <color rgba="0.878 1.000 1.000 1.000"/>
+    </material>
+    <material name="lightcyan_transparent">
+        <color rgba="0.878 1.000 1.000 0.500"/>
+    </material>
+    <material name="lightgoldenrodyellow">
+        <color rgba="0.980 0.980 0.824 1.000"/>
+    </material>
+    <material name="lightgoldenrodyellow_transparent">
+        <color rgba="0.980 0.980 0.824 0.500"/>
+    </material>
+    <material name="lightgray">
+        <color rgba="0.827 0.827 0.827 1.000"/>
+    </material>
+    <material name="lightgray_transparent">
+        <color rgba="0.827 0.827 0.827 0.500"/>
+    </material>
+    <material name="lightgreen">
+        <color rgba="0.565 0.933 0.565 1.000"/>
+    </material>
+    <material name="lightgreen_transparent">
+        <color rgba="0.565 0.933 0.565 0.500"/>
+    </material>
+    <material name="lightgrey">
+        <color rgba="0.827 0.827 0.827 1.000"/>
+    </material>
+    <material name="lightgrey_transparent">
+        <color rgba="0.827 0.827 0.827 0.500"/>
+    </material>
+    <material name="lightpink">
+        <color rgba="1.000 0.714 0.757 1.000"/>
+    </material>
+    <material name="lightpink_transparent">
+        <color rgba="1.000 0.714 0.757 0.500"/>
+    </material>
+    <material name="lightsalmon">
+        <color rgba="1.000 0.627 0.478 1.000"/>
+    </material>
+    <material name="lightsalmon_transparent">
+        <color rgba="1.000 0.627 0.478 0.500"/>
+    </material>
+    <material name="lightseagreen">
+        <color rgba="0.125 0.698 0.667 1.000"/>
+    </material>
+    <material name="lightseagreen_transparent">
+        <color rgba="0.125 0.698 0.667 0.500"/>
+    </material>
+    <material name="lightskyblue">
+        <color rgba="0.529 0.808 0.980 1.000"/>
+    </material>
+    <material name="lightskyblue_transparent">
+        <color rgba="0.529 0.808 0.980 0.500"/>
+    </material>
+    <material name="lightslategray">
+        <color rgba="0.467 0.533 0.600 1.000"/>
+    </material>
+    <material name="lightslategray_transparent">
+        <color rgba="0.467 0.533 0.600 0.500"/>
+    </material>
+    <material name="lightslategrey">
+        <color rgba="0.467 0.533 0.600 1.000"/>
+    </material>
+    <material name="lightslategrey_transparent">
+        <color rgba="0.467 0.533 0.600 0.500"/>
+    </material>
+    <material name="lightsteelblue">
+        <color rgba="0.690 0.769 0.871 1.000"/>
+    </material>
+    <material name="lightsteelblue_transparent">
+        <color rgba="0.690 0.769 0.871 0.500"/>
+    </material>
+    <material name="lightyellow">
+        <color rgba="1.000 1.000 0.878 1.000"/>
+    </material>
+    <material name="lightyellow_transparent">
+        <color rgba="1.000 1.000 0.878 0.500"/>
+    </material>
+    <material name="lime">
+        <color rgba="0.000 1.000 0.000 1.000"/>
+    </material>
+    <material name="lime_transparent">
+        <color rgba="0.000 1.000 0.000 0.500"/>
+    </material>
+    <material name="limegreen">
+        <color rgba="0.196 0.804 0.196 1.000"/>
+    </material>
+    <material name="limegreen_transparent">
+        <color rgba="0.196 0.804 0.196 0.500"/>
+    </material>
+    <material name="linen">
+        <color rgba="0.980 0.941 0.902 1.000"/>
+    </material>
+    <material name="linen_transparent">
+        <color rgba="0.980 0.941 0.902 0.500"/>
+    </material>
+    <material name="magenta">
+        <color rgba="1.000 0.000 1.000 1.000"/>
+    </material>
+    <material name="magenta_transparent">
+        <color rgba="1.000 0.000 1.000 0.500"/>
+    </material>
+    <material name="maroon">
+        <color rgba="0.502 0.000 0.000 1.000"/>
+    </material>
+    <material name="maroon_transparent">
+        <color rgba="0.502 0.000 0.000 0.500"/>
+    </material>
+    <material name="mediumaquamarine">
+        <color rgba="0.400 0.804 0.667 1.000"/>
+    </material>
+    <material name="mediumaquamarine_transparent">
+        <color rgba="0.400 0.804 0.667 0.500"/>
+    </material>
+    <material name="mediumblue">
+        <color rgba="0.000 0.000 0.804 1.000"/>
+    </material>
+    <material name="mediumblue_transparent">
+        <color rgba="0.000 0.000 0.804 0.500"/>
+    </material>
+    <material name="mediumorchid">
+        <color rgba="0.729 0.333 0.827 1.000"/>
+    </material>
+    <material name="mediumorchid_transparent">
+        <color rgba="0.729 0.333 0.827 0.500"/>
+    </material>
+    <material name="mediumpurple">
+        <color rgba="0.576 0.439 0.859 1.000"/>
+    </material>
+    <material name="mediumpurple_transparent">
+        <color rgba="0.576 0.439 0.859 0.500"/>
+    </material>
+    <material name="mediumseagreen">
+        <color rgba="0.235 0.702 0.443 1.000"/>
+    </material>
+    <material name="mediumseagreen_transparent">
+        <color rgba="0.235 0.702 0.443 0.500"/>
+    </material>
+    <material name="mediumslateblue">
+        <color rgba="0.482 0.408 0.933 1.000"/>
+    </material>
+    <material name="mediumslateblue_transparent">
+        <color rgba="0.482 0.408 0.933 0.500"/>
+    </material>
+    <material name="mediumspringgreen">
+        <color rgba="0.000 0.980 0.604 1.000"/>
+    </material>
+    <material name="mediumspringgreen_transparent">
+        <color rgba="0.000 0.980 0.604 0.500"/>
+    </material>
+    <material name="mediumturquoise">
+        <color rgba="0.282 0.820 0.800 1.000"/>
+    </material>
+    <material name="mediumturquoise_transparent">
+        <color rgba="0.282 0.820 0.800 0.500"/>
+    </material>
+    <material name="mediumvioletred">
+        <color rgba="0.780 0.082 0.522 1.000"/>
+    </material>
+    <material name="mediumvioletred_transparent">
+        <color rgba="0.780 0.082 0.522 0.500"/>
+    </material>
+    <material name="midnightblue">
+        <color rgba="0.098 0.098 0.439 1.000"/>
+    </material>
+    <material name="midnightblue_transparent">
+        <color rgba="0.098 0.098 0.439 0.500"/>
+    </material>
+    <material name="mintcream">
+        <color rgba="0.961 1.000 0.980 1.000"/>
+    </material>
+    <material name="mintcream_transparent">
+        <color rgba="0.961 1.000 0.980 0.500"/>
+    </material>
+    <material name="mistyrose">
+        <color rgba="1.000 0.894 0.882 1.000"/>
+    </material>
+    <material name="mistyrose_transparent">
+        <color rgba="1.000 0.894 0.882 0.500"/>
+    </material>
+    <material name="moccasin">
+        <color rgba="1.000 0.894 0.710 1.000"/>
+    </material>
+    <material name="moccasin_transparent">
+        <color rgba="1.000 0.894 0.710 0.500"/>
+    </material>
+    <material name="navajowhite">
+        <color rgba="1.000 0.871 0.678 1.000"/>
+    </material>
+    <material name="navajowhite_transparent">
+        <color rgba="1.000 0.871 0.678 0.500"/>
+    </material>
+    <material name="navy">
+        <color rgba="0.000 0.000 0.502 1.000"/>
+    </material>
+    <material name="navy_transparent">
+        <color rgba="0.000 0.000 0.502 0.500"/>
+    </material>
+    <material name="oldlace">
+        <color rgba="0.992 0.961 0.902 1.000"/>
+    </material>
+    <material name="oldlace_transparent">
+        <color rgba="0.992 0.961 0.902 0.500"/>
+    </material>
+    <material name="olive">
+        <color rgba="0.502 0.502 0.000 1.000"/>
+    </material>
+    <material name="olive_transparent">
+        <color rgba="0.502 0.502 0.000 0.500"/>
+    </material>
+    <material name="olivedrab">
+        <color rgba="0.420 0.557 0.137 1.000"/>
+    </material>
+    <material name="olivedrab_transparent">
+        <color rgba="0.420 0.557 0.137 0.500"/>
+    </material>
+    <material name="orange">
+        <color rgba="1.000 0.647 0.000 1.000"/>
+    </material>
+    <material name="orange_transparent">
+        <color rgba="1.000 0.647 0.000 0.500"/>
+    </material>
+    <material name="orangered">
+        <color rgba="1.000 0.271 0.000 1.000"/>
+    </material>
+    <material name="orangered_transparent">
+        <color rgba="1.000 0.271 0.000 0.500"/>
+    </material>
+    <material name="orchid">
+        <color rgba="0.855 0.439 0.839 1.000"/>
+    </material>
+    <material name="orchid_transparent">
+        <color rgba="0.855 0.439 0.839 0.500"/>
+    </material>
+    <material name="palegoldenrod">
+        <color rgba="0.933 0.910 0.667 1.000"/>
+    </material>
+    <material name="palegoldenrod_transparent">
+        <color rgba="0.933 0.910 0.667 0.500"/>
+    </material>
+    <material name="palegreen">
+        <color rgba="0.596 0.984 0.596 1.000"/>
+    </material>
+    <material name="palegreen_transparent">
+        <color rgba="0.596 0.984 0.596 0.500"/>
+    </material>
+    <material name="paleturquoise">
+        <color rgba="0.686 0.933 0.933 1.000"/>
+    </material>
+    <material name="paleturquoise_transparent">
+        <color rgba="0.686 0.933 0.933 0.500"/>
+    </material>
+    <material name="palevioletred">
+        <color rgba="0.859 0.439 0.576 1.000"/>
+    </material>
+    <material name="palevioletred_transparent">
+        <color rgba="0.859 0.439 0.576 0.500"/>
+    </material>
+    <material name="papayawhip">
+        <color rgba="1.000 0.937 0.835 1.000"/>
+    </material>
+    <material name="papayawhip_transparent">
+        <color rgba="1.000 0.937 0.835 0.500"/>
+    </material>
+    <material name="peachpuff">
+        <color rgba="1.000 0.855 0.725 1.000"/>
+    </material>
+    <material name="peachpuff_transparent">
+        <color rgba="1.000 0.855 0.725 0.500"/>
+    </material>
+    <material name="peru">
+        <color rgba="0.804 0.522 0.247 1.000"/>
+    </material>
+    <material name="peru_transparent">
+        <color rgba="0.804 0.522 0.247 0.500"/>
+    </material>
+    <material name="pink">
+        <color rgba="1.000 0.753 0.796 1.000"/>
+    </material>
+    <material name="pink_transparent">
+        <color rgba="1.000 0.753 0.796 0.500"/>
+    </material>
+    <material name="plum">
+        <color rgba="0.867 0.627 0.867 1.000"/>
+    </material>
+    <material name="plum_transparent">
+        <color rgba="0.867 0.627 0.867 0.500"/>
+    </material>
+    <material name="powderblue">
+        <color rgba="0.690 0.878 0.902 1.000"/>
+    </material>
+    <material name="powderblue_transparent">
+        <color rgba="0.690 0.878 0.902 0.500"/>
+    </material>
+    <material name="purple">
+        <color rgba="0.502 0.000 0.502 1.000"/>
+    </material>
+    <material name="purple_transparent">
+        <color rgba="0.502 0.000 0.502 0.500"/>
+    </material>
+    <material name="rebeccapurple">
+        <color rgba="0.400 0.200 0.600 1.000"/>
+    </material>
+    <material name="rebeccapurple_transparent">
+        <color rgba="0.400 0.200 0.600 0.500"/>
+    </material>
+    <material name="red">
+        <color rgba="1.000 0.000 0.000 1.000"/>
+    </material>
+    <material name="red_transparent">
+        <color rgba="1.000 0.000 0.000 0.500"/>
+    </material>
+    <material name="rosybrown">
+        <color rgba="0.737 0.561 0.561 1.000"/>
+    </material>
+    <material name="rosybrown_transparent">
+        <color rgba="0.737 0.561 0.561 0.500"/>
+    </material>
+    <material name="royalblue">
+        <color rgba="0.255 0.412 0.882 1.000"/>
+    </material>
+    <material name="royalblue_transparent">
+        <color rgba="0.255 0.412 0.882 0.500"/>
+    </material>
+    <material name="saddlebrown">
+        <color rgba="0.545 0.271 0.075 1.000"/>
+    </material>
+    <material name="saddlebrown_transparent">
+        <color rgba="0.545 0.271 0.075 0.500"/>
+    </material>
+    <material name="salmon">
+        <color rgba="0.980 0.502 0.447 1.000"/>
+    </material>
+    <material name="salmon_transparent">
+        <color rgba="0.980 0.502 0.447 0.500"/>
+    </material>
+    <material name="sandybrown">
+        <color rgba="0.957 0.643 0.376 1.000"/>
+    </material>
+    <material name="sandybrown_transparent">
+        <color rgba="0.957 0.643 0.376 0.500"/>
+    </material>
+    <material name="seagreen">
+        <color rgba="0.180 0.545 0.341 1.000"/>
+    </material>
+    <material name="seagreen_transparent">
+        <color rgba="0.180 0.545 0.341 0.500"/>
+    </material>
+    <material name="seashell">
+        <color rgba="1.000 0.961 0.933 1.000"/>
+    </material>
+    <material name="seashell_transparent">
+        <color rgba="1.000 0.961 0.933 0.500"/>
+    </material>
+    <material name="sienna">
+        <color rgba="0.627 0.322 0.176 1.000"/>
+    </material>
+    <material name="sienna_transparent">
+        <color rgba="0.627 0.322 0.176 0.500"/>
+    </material>
+    <material name="silver">
+        <color rgba="0.753 0.753 0.753 1.000"/>
+    </material>
+    <material name="silver_transparent">
+        <color rgba="0.753 0.753 0.753 0.500"/>
+    </material>
+    <material name="skyblue">
+        <color rgba="0.529 0.808 0.922 1.000"/>
+    </material>
+    <material name="skyblue_transparent">
+        <color rgba="0.529 0.808 0.922 0.500"/>
+    </material>
+    <material name="slateblue">
+        <color rgba="0.416 0.353 0.804 1.000"/>
+    </material>
+    <material name="slateblue_transparent">
+        <color rgba="0.416 0.353 0.804 0.500"/>
+    </material>
+    <material name="slategray">
+        <color rgba="0.439 0.502 0.565 1.000"/>
+    </material>
+    <material name="slategray_transparent">
+        <color rgba="0.439 0.502 0.565 0.500"/>
+    </material>
+    <material name="slategrey">
+        <color rgba="0.439 0.502 0.565 1.000"/>
+    </material>
+    <material name="slategrey_transparent">
+        <color rgba="0.439 0.502 0.565 0.500"/>
+    </material>
+    <material name="snow">
+        <color rgba="1.000 0.980 0.980 1.000"/>
+    </material>
+    <material name="snow_transparent">
+        <color rgba="1.000 0.980 0.980 0.500"/>
+    </material>
+    <material name="springgreen">
+        <color rgba="0.000 1.000 0.498 1.000"/>
+    </material>
+    <material name="springgreen_transparent">
+        <color rgba="0.000 1.000 0.498 0.500"/>
+    </material>
+    <material name="steelblue">
+        <color rgba="0.275 0.510 0.706 1.000"/>
+    </material>
+    <material name="steelblue_transparent">
+        <color rgba="0.275 0.510 0.706 0.500"/>
+    </material>
+    <material name="tan">
+        <color rgba="0.824 0.706 0.549 1.000"/>
+    </material>
+    <material name="tan_transparent">
+        <color rgba="0.824 0.706 0.549 0.500"/>
+    </material>
+    <material name="teal">
+        <color rgba="0.000 0.502 0.502 1.000"/>
+    </material>
+    <material name="teal_transparent">
+        <color rgba="0.000 0.502 0.502 0.500"/>
+    </material>
+    <material name="thistle">
+        <color rgba="0.847 0.749 0.847 1.000"/>
+    </material>
+    <material name="thistle_transparent">
+        <color rgba="0.847 0.749 0.847 0.500"/>
+    </material>
+    <material name="tomato">
+        <color rgba="1.000 0.388 0.278 1.000"/>
+    </material>
+    <material name="tomato_transparent">
+        <color rgba="1.000 0.388 0.278 0.500"/>
+    </material>
+    <material name="turquoise">
+        <color rgba="0.251 0.878 0.816 1.000"/>
+    </material>
+    <material name="turquoise_transparent">
+        <color rgba="0.251 0.878 0.816 0.500"/>
+    </material>
+    <material name="violet">
+        <color rgba="0.933 0.510 0.933 1.000"/>
+    </material>
+    <material name="violet_transparent">
+        <color rgba="0.933 0.510 0.933 0.500"/>
+    </material>
+    <material name="wheat">
+        <color rgba="0.961 0.871 0.702 1.000"/>
+    </material>
+    <material name="wheat_transparent">
+        <color rgba="0.961 0.871 0.702 0.500"/>
+    </material>
+    <material name="white">
+        <color rgba="1.000 1.000 1.000 1.000"/>
+    </material>
+    <material name="white_transparent">
+        <color rgba="1.000 1.000 1.000 0.500"/>
+    </material>
+    <material name="whitesmoke">
+        <color rgba="0.961 0.961 0.961 1.000"/>
+    </material>
+    <material name="whitesmoke_transparent">
+        <color rgba="0.961 0.961 0.961 0.500"/>
+    </material>
+    <material name="yellow">
+        <color rgba="1.000 1.000 0.000 1.000"/>
+    </material>
+    <material name="yellow_transparent">
+        <color rgba="1.000 1.000 0.000 0.500"/>
+    </material>
+    <material name="yellowgreen">
+        <color rgba="0.604 0.804 0.196 1.000"/>
+    </material>
+    <material name="yellowgreen_transparent">
+        <color rgba="0.604 0.804 0.196 0.500"/>
+    </material>
+</robot>
